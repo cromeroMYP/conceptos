@@ -2,7 +2,7 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { LessonPlan, PlannerFormData, AssessmentFormData, AssessmentResult, TeacherQuizResponse, TeacherQuizQuestion } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_API_KEY });
 
 export const generateLessonPlan = async (data: PlannerFormData): Promise<LessonPlan> => {
   const prompt = `
