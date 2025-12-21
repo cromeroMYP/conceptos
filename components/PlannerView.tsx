@@ -28,7 +28,7 @@ export const PlannerView: React.FC = () => {
       const plan = await generateLessonPlan(formData);
       setLessonPlan(plan);
     } catch (err: any) {
-      setError(err.message || "Ocurrió un error al generar la clase. Por favor intenta de nuevo.");
+      setError(err.message || "An error occurred while generating the plan. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -59,37 +59,37 @@ export const PlannerView: React.FC = () => {
       </head>
       <body>
         <h1>${lessonPlan.title}</h1>
-        <p><strong>Asignatura:</strong> ${formData.subject}</p>
-        <p><strong>Edad:</strong> ${formData.age}</p>
-        <p><strong>Unidad:</strong> ${formData.unit}</p>
-        <p><strong>Duración:</strong> ${formData.duration} minutos</p>
+        <p><strong>Subject:</strong> ${formData.subject}</p>
+        <p><strong>Age Group:</strong> ${formData.age}</p>
+        <p><strong>Unit/Topic:</strong> ${formData.unit}</p>
+        <p><strong>Duration:</strong> ${formData.duration} minutes</p>
         
-        <h2>Estructura Conceptual</h2>
-        <p><strong>Macro-Concepto:</strong> ${lessonPlan.macroConcept}</p>
-        <p><strong>Micro-Conceptos:</strong> ${lessonPlan.microConcepts.join(', ')}</p>
+        <h2>Conceptual Structure</h2>
+        <p><strong>Macro-Concept:</strong> ${lessonPlan.macroConcept}</p>
+        <p><strong>Micro-Concepts:</strong> ${lessonPlan.microConcepts.join(', ')}</p>
         
         <div class="highlight">
-          <h3>Entendimiento Perdurable (Generalización)</h3>
+          <h3>Enduring Understanding (Generalization)</h3>
           <p class="generalization">"${lessonPlan.generalization}"</p>
         </div>
 
-        <h2>Preguntas Guía</h2>
-        <h3>Fácticas</h3>
+        <h2>Guiding Questions</h2>
+        <h3>Factual</h3>
         <ul>${lessonPlan.guidingQuestions.factual.map(q => `<li>${q}</li>`).join('')}</ul>
-        <h3>Conceptuales</h3>
+        <h3>Conceptual</h3>
         <ul>${lessonPlan.guidingQuestions.conceptual.map(q => `<li>${q}</li>`).join('')}</ul>
-        <h3>Debatibles</h3>
+        <h3>Debatable</h3>
         <ul>${lessonPlan.guidingQuestions.debatable.map(q => `<li>${q}</li>`).join('')}</ul>
 
-        <h2>Secuencia de Aprendizaje</h2>
+        <h2>Learning Sequence</h2>
         ${lessonPlan.activities.map(act => `
           <div class="activity">
             <p><span class="phase">[${act.phase} - ${act.time}]</span> <strong>${act.activity}</strong></p>
-            <p><em>Propósito: ${act.purpose}</em></p>
+            <p><em>Purpose: ${act.purpose}</em></p>
           </div>
         `).join('')}
 
-        <h2>Evaluación Sugerida</h2>
+        <h2>Suggested Assessment</h2>
         <p>${lessonPlan.assessmentIdea}</p>
       </body>
       </html>
@@ -99,7 +99,7 @@ export const PlannerView: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `Plan_Clase_${lessonPlan.title.replace(/\s+/g, '_')}.doc`;
+    link.download = `Lesson_Plan_${lessonPlan.title.replace(/\s+/g, '_')}.doc`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -109,10 +109,10 @@ export const PlannerView: React.FC = () => {
     <div className="max-w-4xl mx-auto">
       <div className="text-center mb-10">
         <h2 className="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-200 to-indigo-300 mb-4">
-          Diseñador de Clases IA
+          AI Lesson Designer
         </h2>
         <p className="text-lg text-slate-400 max-w-2xl mx-auto">
-          Ingresa los detalles de tu unidad y deja que nuestra IA estructure una planificación conceptual profunda para ti.
+          Enter your unit details and let our AI structure a deep conceptual lesson plan for you.
         </p>
       </div>
 
@@ -120,12 +120,12 @@ export const PlannerView: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <label htmlFor="age" className="block text-sm font-medium text-slate-300">Edad de los Estudiantes</label>
+              <label htmlFor="age" className="block text-sm font-medium text-slate-300">Students' Age</label>
               <input
                 id="age"
                 name="age"
                 type="text"
-                placeholder="Ej: 10-12 años, Secundaria..."
+                placeholder="e.g., 10-12 years, Grade 7..."
                 value={formData.age}
                 onChange={handleChange}
                 className="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
@@ -133,12 +133,12 @@ export const PlannerView: React.FC = () => {
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="subject" className="block text-sm font-medium text-slate-300">Asignatura</label>
+              <label htmlFor="subject" className="block text-sm font-medium text-slate-300">Subject Area</label>
               <input
                 id="subject"
                 name="subject"
                 type="text"
-                placeholder="Ej: Historia, Ciencias, Arte..."
+                placeholder="e.g., History, Science, Art..."
                 value={formData.subject}
                 onChange={handleChange}
                 className="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
@@ -149,12 +149,12 @@ export const PlannerView: React.FC = () => {
           
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <label htmlFor="unit" className="block text-sm font-medium text-slate-300">Tema o Unidad</label>
+              <label htmlFor="unit" className="block text-sm font-medium text-slate-300">Unit or Topic</label>
               <input
                 id="unit"
                 name="unit"
                 type="text"
-                placeholder="Ej: Ecosistemas, Revolución Industrial..."
+                placeholder="e.g., Ecosystems, Industrial Revolution..."
                 value={formData.unit}
                 onChange={handleChange}
                 className="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
@@ -162,7 +162,7 @@ export const PlannerView: React.FC = () => {
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="duration" className="block text-sm font-medium text-slate-300">Duración de la Clase</label>
+              <label htmlFor="duration" className="block text-sm font-medium text-slate-300">Class Duration</label>
               <select
                 id="duration"
                 name="duration"
@@ -171,8 +171,9 @@ export const PlannerView: React.FC = () => {
                 className="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
                 required
               >
-                <option value="45">45 Minutos</option>
-                <option value="90">90 Minutos</option>
+                <option value="45">45 Minutes</option>
+                <option value="60">60 Minutes</option>
+                <option value="90">90 Minutes</option>
               </select>
             </div>
           </div>
@@ -184,7 +185,7 @@ export const PlannerView: React.FC = () => {
               icon={<Sparkles className="w-5 h-5" />}
               className="w-full md:w-auto text-lg px-8 py-3 bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400"
             >
-              Generar Planificación
+              Generate Plan
             </Button>
           </div>
         </form>
@@ -201,10 +202,10 @@ export const PlannerView: React.FC = () => {
            <LessonPlanDisplay plan={lessonPlan} duration={formData.duration} />
            <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
              <Button variant="outline" onClick={() => window.print()} icon={<ArrowRight className="w-4 h-4"/>}>
-               Imprimir / PDF
+               Print / Save as PDF
              </Button>
              <Button variant="secondary" onClick={handleDownloadDoc} icon={<FileDown className="w-4 h-4"/>}>
-               Descargar .doc
+               Download .doc
              </Button>
            </div>
         </div>

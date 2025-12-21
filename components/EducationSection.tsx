@@ -1,23 +1,23 @@
 import React, { useState } from 'react';
-import { Brain, Layers, Globe, Compass, ChevronDown, ChevronUp, Key, Lightbulb } from 'lucide-react';
+import { Brain, Layers, Globe, Compass, ChevronDown, ChevronUp, Key } from 'lucide-react';
 
 const conceptsList = [
-  { name: "Estética", desc: "La apreciación de la belleza y la expresión artística." },
-  { name: "Cambio", desc: "La transformación de personas, objetos o entornos a través del tiempo." },
-  { name: "Comunicación", desc: "El intercambio de información, pensamientos y sentimientos." },
-  { name: "Comunidades", desc: "Grupos de personas unidas por proximidad, intereses o valores." },
-  { name: "Conexiones", desc: "Vínculos entre personas, objetos, ideas y sistemas." },
-  { name: "Creatividad", desc: "La capacidad de generar nuevas ideas y formas de expresión." },
-  { name: "Cultura", desc: "Patrones de creencias, valores y comportamientos compartidos." },
-  { name: "Desarrollo", desc: "El proceso de crecimiento, progreso y mejora." },
-  { name: "Forma", desc: "La estructura y organización de un objeto o idea." },
-  { name: "Interacciones", desc: "Las conexiones y efectos recíprocos entre entidades globales." },
-  { name: "Identidad", desc: "Características que definen a una persona o grupo." },
-  { name: "Lógica", desc: "El razonamiento y principios que rigen el pensamiento válido." },
-  { name: "Perspectiva", desc: "La posición desde la cual se observa o interpreta algo." },
-  { name: "Relaciones", desc: "Conexiones y asociaciones entre propiedades, objetos o personas." },
-  { name: "Sistemas", desc: "Conjuntos de partes interdependientes que funcionan como un todo." },
-  { name: "Tiempo, lugar y espacio", desc: "Las dimensiones físicas y temporales donde ocurren los eventos." },
+  { name: "Aesthetics", desc: "The appreciation of beauty and artistic expression." },
+  { name: "Change", desc: "The transformation of people, objects, or environments over time." },
+  { name: "Communication", desc: "The exchange of information, thoughts, and feelings." },
+  { name: "Communities", desc: "Groups of people united by proximity, interest, or values." },
+  { name: "Connections", desc: "Links between people, objects, ideas, and systems." },
+  { name: "Creativity", desc: "The ability to generate new ideas and forms of expression." },
+  { name: "Culture", desc: "Shared patterns of beliefs, values, and behaviors." },
+  { name: "Development", desc: "The process of growth, progress, and improvement." },
+  { name: "Form", desc: "The structure and organization of an object or idea." },
+  { name: "Global Interactions", desc: "Reciprocal connections and effects between global entities." },
+  { name: "Identity", desc: "Characteristics that define a person or group." },
+  { name: "Logic", desc: "The reasoning and principles governing valid thought." },
+  { name: "Perspective", desc: "The position from which something is observed or interpreted." },
+  { name: "Relationships", desc: "Connections and associations between properties, objects, or people." },
+  { name: "Systems", desc: "Sets of interdependent parts functioning as a whole." },
+  { name: "Time, Place, Space", desc: "Physical and temporal dimensions where events occur." },
 ];
 
 const ConceptCard = ({ title, icon: Icon, children }: { title: string, icon: any, children?: React.ReactNode }) => {
@@ -56,10 +56,10 @@ export const EducationSection: React.FC = () => {
       <div className="text-center relative">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-32 bg-indigo-500/20 blur-[60px] rounded-full"></div>
         <h2 className="relative text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-teal-200 mb-6">
-          Aprendizaje Basado en Conceptos
+          Concept-Based Learning
         </h2>
         <p className="relative text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto">
-          Descubre cómo transformar la educación moviendo el pensamiento de lo factual a lo conceptual, creando conexiones profundas y transferibles.
+          Discover how to transform education by shifting thinking from the factual to the conceptual, creating deep and transferable connections.
         </p>
       </div>
 
@@ -67,7 +67,7 @@ export const EducationSection: React.FC = () => {
       <section className="space-y-6">
         <div className="flex items-center gap-3 justify-center mb-8">
           <Key className="w-6 h-6 text-teal-400" />
-          <h3 className="text-2xl font-bold text-slate-200">Los 16 Conceptos Clave (PAI)</h3>
+          <h3 className="text-2xl font-bold text-slate-200">The 16 Key Concepts (MYP)</h3>
         </div>
         
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -84,48 +84,48 @@ export const EducationSection: React.FC = () => {
       {/* Detailed Accordions */}
       <section className="space-y-4">
         <div className="text-center mb-8">
-          <h3 className="text-2xl font-bold text-slate-200 mb-2">Fundamentos del Modelo</h3>
-          <p className="text-slate-500">Estructura del conocimiento de Lynn Erickson y Lois Lanning</p>
+          <h3 className="text-2xl font-bold text-slate-200 mb-2">Model Foundations</h3>
+          <p className="text-slate-500">The Structure of Knowledge by Lynn Erickson and Lois Lanning</p>
         </div>
 
-        <ConceptCard title="Estructura del Conocimiento" icon={Layers}>
+        <ConceptCard title="Structure of Knowledge" icon={Layers}>
           <p className="mb-3 leading-relaxed">
-            El modelo distingue entre <strong className="text-indigo-300">Conocimiento</strong> (hechos y temas específicos) y <strong className="text-teal-300">Entendimiento</strong> (conceptos y generalizaciones). 
+            The model distinguishes between <strong className="text-indigo-300">Knowledge</strong> (facts and specific topics) and <strong className="text-teal-300">Understanding</strong> (concepts and generalizations). 
           </p>
           <ul className="list-disc pl-5 space-y-2 text-sm mt-4">
-            <li><strong className="text-slate-300">Hechos:</strong> Datos específicos, intransferibles.</li>
-            <li><strong className="text-slate-300">Temas:</strong> Categorías organizadoras de hechos.</li>
-            <li><strong className="text-slate-300">Conceptos:</strong> Ideas mentales atemporales, universales y abstractas (ej: Cambio, Sistema).</li>
-            <li><strong className="text-slate-300">Generalizaciones:</strong> Enunciados que expresan una relación profunda entre dos o más conceptos.</li>
+            <li><strong className="text-slate-300">Facts:</strong> Specific data, non-transferable.</li>
+            <li><strong className="text-slate-300">Topics:</strong> Organizing categories for facts.</li>
+            <li><strong className="text-slate-300">Concepts:</strong> Timeless, universal, and abstract mental ideas (e.g., Change, Systems).</li>
+            <li><strong className="text-slate-300">Generalizations:</strong> Statements expressing a deep relationship between two or more concepts.</li>
           </ul>
         </ConceptCard>
 
-        <ConceptCard title="Sinergia Intelectual" icon={Brain}>
+        <ConceptCard title="Intellectual Synergy" icon={Brain}>
           <p className="leading-relaxed">
-            El aprendizaje profundo ocurre cuando el pensamiento factual (nivel bajo) y el pensamiento conceptual (nivel alto) interactúan. Los hechos proveen la base para construir conceptos, y los conceptos proveen el significado para retener los hechos.
+            Deep learning occurs when factual thinking (lower level) and conceptual thinking (higher level) interact. Facts provide the base for building concepts, and concepts provide the meaning to retain facts.
           </p>
         </ConceptCard>
 
-        <ConceptCard title="Transferencia" icon={Globe}>
+        <ConceptCard title="Transfer" icon={Globe}>
           <p className="leading-relaxed">
-            El objetivo final es la <strong className="text-teal-300">transferencia</strong>. Cuando un estudiante comprende un concepto (ej: "El poder corrompe"), puede aplicar ese entendimiento a nuevas situaciones, tiempos o lugares que nunca ha estudiado antes.
+            The ultimate goal is <strong className="text-teal-300">transfer</strong>. When a student understands a concept (e.g., "Power corrupts"), they can apply that understanding to new situations, times, or places they have never studied before.
           </p>
         </ConceptCard>
 
-        <ConceptCard title="Indagación por Conceptos" icon={Compass}>
-          <p className="mb-4 text-slate-400">Las preguntas guía son clave para dirigir el pensamiento:</p>
+        <ConceptCard title="Concept-Based Inquiry" icon={Compass}>
+          <p className="mb-4 text-slate-400">Guiding questions are key to directing thinking:</p>
           <div className="grid gap-3">
             <div className="bg-slate-950/50 p-3 rounded border-l-2 border-slate-500">
-              <span className="font-semibold text-slate-300 block mb-1">Fácticas</span>
-              <span className="text-sm">Piden hechos. (¿Qué es...?)</span>
+              <span className="font-semibold text-slate-300 block mb-1">Factual</span>
+              <span className="text-sm">Ask for facts. (What is...?)</span>
             </div>
             <div className="bg-slate-950/50 p-3 rounded border-l-2 border-indigo-500">
-              <span className="font-semibold text-indigo-300 block mb-1">Conceptuales</span>
-              <span className="text-sm">Exploran relaciones e ideas amplias. (¿Cómo influye el poder en...?)</span>
+              <span className="font-semibold text-indigo-300 block mb-1">Conceptual</span>
+              <span className="text-sm">Explore relationships and broad ideas. (How does power influence...?)</span>
             </div>
             <div className="bg-slate-950/50 p-3 rounded border-l-2 border-teal-500">
-              <span className="font-semibold text-teal-300 block mb-1">Debatibles</span>
-              <span className="text-sm">Promueven perspectivas y juicio crítico. (¿Es el poder siempre corruptor?)</span>
+              <span className="font-semibold text-teal-300 block mb-1">Debatable</span>
+              <span className="text-sm">Promote perspectives and critical judgment. (Is power always corrupting?)</span>
             </div>
           </div>
         </ConceptCard>

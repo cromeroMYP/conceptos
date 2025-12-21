@@ -24,7 +24,7 @@ export const LessonPlanDisplay: React.FC<Props> = ({ plan, duration }) => {
           </div>
           <div className="flex flex-wrap gap-2 mt-4">
             <span className="px-3 py-1 bg-white/10 text-white rounded-full backdrop-blur-sm border border-white/10 text-sm font-medium">
-              Macro-Concepto: <span className="text-indigo-300">{plan.macroConcept}</span>
+              Macro-Concept: <span className="text-indigo-300">{plan.macroConcept}</span>
             </span>
             {plan.microConcepts.map((mc, i) => (
               <span key={i} className="px-3 py-1 bg-slate-800/50 text-slate-300 rounded-full border border-slate-700 text-sm">
@@ -43,7 +43,7 @@ export const LessonPlanDisplay: React.FC<Props> = ({ plan, duration }) => {
                <Lightbulb className="w-6 h-6 flex-shrink-0" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-amber-200 mb-2">Entendimiento Perdurable (Generalización)</h3>
+              <h3 className="text-lg font-bold text-amber-200 mb-2">Enduring Understanding (Generalization)</h3>
               <p className="text-amber-100/80 text-lg italic leading-relaxed">"{plan.generalization}"</p>
             </div>
           </div>
@@ -55,11 +55,11 @@ export const LessonPlanDisplay: React.FC<Props> = ({ plan, duration }) => {
             <div className="p-2 bg-indigo-900/30 rounded-lg text-indigo-400">
               <HelpCircle className="w-5 h-5" />
             </div>
-            <h3 className="text-xl font-bold text-slate-200">Preguntas Guía</h3>
+            <h3 className="text-xl font-bold text-slate-200">Guiding Questions</h3>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-slate-600 transition-colors">
-              <h4 className="font-semibold text-slate-300 mb-3 border-b border-slate-700 pb-2">Fácticas</h4>
+              <h4 className="font-semibold text-slate-300 mb-3 border-b border-slate-700 pb-2">Factual</h4>
               <ul className="space-y-2 text-slate-400 text-sm">
                 {plan.guidingQuestions.factual.map((q, i) => (
                    <li key={i} className="flex gap-2">
@@ -70,7 +70,7 @@ export const LessonPlanDisplay: React.FC<Props> = ({ plan, duration }) => {
               </ul>
             </div>
             <div className="bg-indigo-950/20 p-5 rounded-xl border border-indigo-900/50 hover:border-indigo-800/50 transition-colors">
-              <h4 className="font-semibold text-indigo-300 mb-3 border-b border-indigo-900/50 pb-2">Conceptuales</h4>
+              <h4 className="font-semibold text-indigo-300 mb-3 border-b border-indigo-900/50 pb-2">Conceptual</h4>
               <ul className="space-y-2 text-indigo-200/70 text-sm">
                 {plan.guidingQuestions.conceptual.map((q, i) => (
                   <li key={i} className="flex gap-2">
@@ -81,7 +81,7 @@ export const LessonPlanDisplay: React.FC<Props> = ({ plan, duration }) => {
               </ul>
             </div>
             <div className="bg-teal-950/20 p-5 rounded-xl border border-teal-900/50 hover:border-teal-800/50 transition-colors">
-              <h4 className="font-semibold text-teal-300 mb-3 border-b border-teal-900/50 pb-2">Debatibles</h4>
+              <h4 className="font-semibold text-teal-300 mb-3 border-b border-teal-900/50 pb-2">Debatable</h4>
               <ul className="space-y-2 text-teal-200/70 text-sm">
                 {plan.guidingQuestions.debatable.map((q, i) => (
                   <li key={i} className="flex gap-2">
@@ -100,10 +100,9 @@ export const LessonPlanDisplay: React.FC<Props> = ({ plan, duration }) => {
             <div className="p-2 bg-teal-900/30 rounded-lg text-teal-400">
               <BookOpen className="w-5 h-5" />
             </div>
-            <h3 className="text-xl font-bold text-slate-200">Secuencia de Aprendizaje</h3>
+            <h3 className="text-xl font-bold text-slate-200">Learning Sequence</h3>
           </div>
           <div className="space-y-4 relative">
-             {/* Vertical line connection visual */}
             <div className="absolute left-6 top-4 bottom-4 w-0.5 bg-slate-800 hidden md:block"></div>
             
             {plan.activities.map((act, i) => (
@@ -133,7 +132,7 @@ export const LessonPlanDisplay: React.FC<Props> = ({ plan, duration }) => {
               <CheckCircle className="w-6 h-6 flex-shrink-0" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-200 mb-2">Evaluación Sugerida</h3>
+              <h3 className="text-lg font-bold text-slate-200 mb-2">Suggested Assessment</h3>
               <p className="text-slate-400 leading-relaxed">{plan.assessmentIdea}</p>
             </div>
           </div>
